@@ -89,27 +89,42 @@
 ;; Transparency:1 ends here
 
 ;; [[file:config.org::*Org:][Org::1]]
-(setq org-directory "~/org/")
+(setq org-directory "~/org")
+(after! org
+  (setq org-log-done 'note)
+  (setq org-log-note-clock-out t))
+(add-hook 'org-mode-hook #'hl-todo-mode)
 ;; Org::1 ends here
 
-;; [[file:config.org::*Visuals][Visuals:1]]
-(custom-set-faces!
-  '(org-level-1 :weight extra-bold :height 1.35)
-  '(org-level-2 :weight bold :height 1.2)
-  '(org-level-3 :weight bold :height 1.1)
-  '(org-level-4 :weight semi-bold :height 1.06)
-  '(org-level-5 :weight semi-bold :height 1.04)
-  '(org-level-6 :weight semi-bold :height 1.02)
-  '(org-level-8 :weight semi-bold)
-  '(org-level-9 :weight semi-bold)
-  '(org-document-title :weight bold :height 1.8)
-  )
-;; Visuals:1 ends here
+;; [[file:config.org::*Agenda][Agenda:1]]
+(setq org-priority-faces '((?A :foreground "#f38ba8" :weight bold)
+                           (?B :foreground "#a6e3a1" :weight bold)
+                           (?C :foreground "#94e2d5" :weight bold)))
+;; Agenda:1 ends here
 
-;; [[file:config.org::*Visuals][Visuals:2]]
+;; [[file:config.org::*Roam][Roam:1]]
+(setq org-roam-directory org-directory)
+(setq org-roam-dailies-directory (concat org-roam-directory "/daily"))
+;; Roam:1 ends here
+
+;; [[file:config.org::*Larger headings][Larger headings:1]]
+(custom-set-faces!
+  '(org-level-9 :inherit outline-3 :height 1.0)
+  '(org-level-8 :inherit outline-3 :height 1.0)
+  '(org-level-7 :inherit outline-3 :height 1.0)
+  '(org-level-6 :inherit outline-3 :height 1.1)
+  '(org-level-5 :inherit outline-3 :height 1.2)
+  '(org-level-4 :inherit outline-3 :height 1.3)
+  '(org-level-3 :inherit outline-3 :height 1.4)
+  '(org-level-2 :inherit outline-2 :height 1.5)
+  '(org-level-1 :inherit outline-1 :height 1.6)
+  '(org-document-title :weight bold :height 1.8 :underline nil))
+;; Larger headings:1 ends here
+
+;; [[file:config.org::*Nicer symbols][Nicer symbols:1]]
 (setq
  org-superstar-headline-bullets-list '("☰" "☱" "☲" "☳" "☴" "☵" "☶" "☷" "☷" "☷" "☷"))
-;; Visuals:2 ends here
+;; Nicer symbols:1 ends here
 
 ;; [[file:config.org::*svelte-mode][svelte-mode:1]]
 (use-package! svelte-mode
